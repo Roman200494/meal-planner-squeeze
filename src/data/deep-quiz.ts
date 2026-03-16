@@ -1,0 +1,328 @@
+import type { QuizStep } from "@/types/quiz";
+
+export const deepQuizSteps: QuizStep[] = [
+  {
+    id: "priorities",
+    type: "multi",
+    required: true,
+    maxSelections: 3,
+    title: {
+      ua: "Що зараз найважливіше?",
+      ru: "Что сейчас важнее всего?",
+    },
+    description: {
+      ua: "Обери все, що відгукується — ми підлаштуємо план під твій фокус.",
+      ru: "Выбери всё, что откликается — мы настроим план под твой фокус.",
+    },
+    options: [
+      {
+        value: "shape",
+        label: { ua: "Підтримувати форму / схуднути", ru: "Поддерживать форму / похудеть" },
+        helper: { ua: "Хочу бачити результат у дзеркалі", ru: "Хочу видеть результат в зеркале" },
+        media: "https://images.pexels.com/photos/3760855/pexels-photo-3760855.jpeg?auto=compress&cs=tinysrgb&w=800",
+      },
+      {
+        value: "time",
+        label: { ua: "Зекономити час на плануванні", ru: "Экономить время на планировании" },
+        helper: { ua: "Менше думати про меню", ru: "Меньше думать о меню" },
+        media: "https://images.pexels.com/photos/4065901/pexels-photo-4065901.jpeg?auto=compress&cs=tinysrgb&w=800",
+      },
+      {
+        value: "money",
+        label: { ua: "Контролювати витрати", ru: "Контролировать траты" },
+        helper: { ua: "Без зайвих покупок і доставок", ru: "Без лишних покупок и доставок" },
+        media: "https://images.pexels.com/photos/3796810/pexels-photo-3796810.jpeg?auto=compress&cs=tinysrgb&w=800",
+      },
+    ],
+  },
+  {
+    id: "lifestyleVision",
+    type: "single",
+    required: true,
+    title: {
+      ua: "Яким хочеш бачити свій тиждень?",
+      ru: "Каким хочешь видеть свою неделю?",
+    },
+    options: [
+      {
+        value: "calm",
+        label: { ua: "Спокійний — усе продумано наперед", ru: "Спокойная — всё продумано заранее" },
+      },
+      {
+        value: "flex",
+        label: { ua: "Гнучкий — хочу міксувати страви за настроєм", ru: "Гибкая — хочу миксовать блюда по настроению" },
+      },
+      {
+        value: "family",
+        label: { ua: "Сімейний — важливо врахувати всіх", ru: "Семейная — важно учесть всех" },
+      },
+    ],
+  },
+  {
+    id: "gender",
+    type: "single",
+    required: true,
+    title: { ua: "Розкажи про себе", ru: "Расскажи о себе" },
+    description: { ua: "Щоб підібрати наративи та копірайт", ru: "Чтобы подобрать нарратив" },
+    options: [
+      { value: "woman", label: { ua: "Жінка", ru: "Женщина" } },
+      { value: "man", label: { ua: "Чоловік", ru: "Мужчина" } },
+    ],
+  },
+  {
+    id: "age",
+    type: "single",
+    required: true,
+    title: { ua: "Твій вік", ru: "Твой возраст" },
+    options: [
+      { value: "20-29", label: { ua: "20-29", ru: "20-29" } },
+      { value: "30-39", label: { ua: "30-39", ru: "30-39" } },
+      { value: "40-49", label: { ua: "40-49", ru: "40-49" } },
+      { value: "50+", label: { ua: "50+", ru: "50+" } },
+    ],
+  },
+  {
+    id: "household",
+    type: "single",
+    required: true,
+    title: { ua: "Для скількох людей плануємо меню?", ru: "Для скольких людей планируем меню?" },
+    options: [
+      { value: "1", label: { ua: "Тільки для себе", ru: "Только для себя" } },
+      { value: "2", label: { ua: "Для 2", ru: "Для 2" } },
+      { value: "3", label: { ua: "Для 3-4", ru: "Для 3-4" } },
+      { value: "5", label: { ua: "Для великої сім'ї", ru: "Для большой семьи" } },
+    ],
+  },
+  {
+    id: "meals",
+    type: "multi",
+    required: true,
+    title: { ua: "Які прийоми їжі хочеш планувати?", ru: "Какие приёмы пищи планировать?" },
+    options: [
+      { value: "breakfast", label: { ua: "Сніданки", ru: "Завтраки" } },
+      { value: "lunch", label: { ua: "Обіди", ru: "Обеды" } },
+      { value: "dinner", label: { ua: "Вечері", ru: "Ужины" } },
+      { value: "snacks", label: { ua: "Перекуси", ru: "Перекусы" } },
+    ],
+  },
+  {
+    id: "cookSkill",
+    type: "single",
+    title: { ua: "Як відчуваєш себе на кухні?", ru: "Как чувствуешь себя на кухне?" },
+    options: [
+      { value: "novice", label: { ua: "Новачок — потрібні прості інструкції", ru: "Новичок — нужны простые инструкции" } },
+      { value: "confident", label: { ua: "Готую впевнено", ru: "Готовлю уверенно" } },
+      { value: "chef", label: { ua: "Люблю експериментувати", ru: "Люблю экспериментировать" } },
+    ],
+  },
+  {
+    id: "cookTime",
+    type: "single",
+    title: { ua: "Скільки часу маєш на готування в будні?", ru: "Сколько времени есть на готовку в будни?" },
+    options: [
+      { value: "15", label: { ua: "До 15 хв", ru: "До 15 мин" } },
+      { value: "30", label: { ua: "15-30 хв", ru: "15-30 мин" } },
+      { value: "45", label: { ua: "30-45 хв", ru: "30-45 мин" } },
+      { value: "60", label: { ua: "Більше години", ru: "Больше часа" } },
+    ],
+  },
+  {
+    id: "shoppingStyle",
+    type: "multi",
+    title: { ua: "Як зараз закуповуєш продукти?", ru: "Как сейчас закупаешь продукты?" },
+    options: [
+      { value: "daily", label: { ua: "Купую щодня по дорозі", ru: "Покупаю каждый день по пути" } },
+      { value: "weekly", label: { ua: "Раз на тиждень за списком", ru: "Раз в неделю по списку" } },
+      { value: "delivery", label: { ua: "Замовляю доставку", ru: "Заказываю доставку" } },
+      { value: "mix", label: { ua: "Мікс — як виходить", ru: "Микс — как получится" } },
+    ],
+  },
+  {
+    id: "budgetRange",
+    type: "single",
+    required: true,
+    title: { ua: "Скільки готова платити за сервіс щомісяця?", ru: "Сколько готова платить за сервис в месяц?" },
+    options: [
+      { value: "0-100", label: { ua: "0–100 грн", ru: "0–100 грн" } },
+      { value: "100-300", label: { ua: "100–300 грн", ru: "100–300 грн" } },
+      { value: "300-500", label: { ua: "300–500 грн", ru: "300–500 грн" } },
+      { value: "500-1000", label: { ua: "500–1000 грн", ru: "500–1000 грн" } },
+      { value: "1000+", label: { ua: "1000+ грн", ru: "1000+ грн" } },
+    ],
+  },
+  {
+    id: "currentSpending",
+    type: "single",
+    title: { ua: "Скільки приблизно витрачаєш на їжу зараз (тиждень)?", ru: "Сколько тратишь на еду сейчас (неделя)?" },
+    options: [
+      { value: "<800", label: { ua: "До ₴800", ru: "До ₴800" } },
+      { value: "800-1200", label: { ua: "₴800–₴1200", ru: "₴800–₴1200" } },
+      { value: "1200-2000", label: { ua: "₴1200–₴2000", ru: "₴1200–₴2000" } },
+      { value: ">2000", label: { ua: "Більше ₴2000", ru: "Больше ₴2000" } },
+    ],
+  },
+  {
+    id: "shoppingFrequency",
+    type: "single",
+    title: { ua: "Як часто ідеш у магазин?", ru: "Как часто ходишь в магазин?" },
+    options: [
+      { value: "daily", label: { ua: "Щодня", ru: "Каждый день" } },
+      { value: "2-3", label: { ua: "2-3 рази на тиждень", ru: "2-3 раза в неделю" } },
+      { value: "weekly", label: { ua: "Раз на тиждень", ru: "Раз в неделю" } },
+      { value: "rare", label: { ua: "Раз на 10-14 днів", ru: "Раз в 10-14 дней" } },
+    ],
+  },
+  {
+    id: "dietLimits",
+    type: "multi",
+    title: { ua: "Що точно не їси?", ru: "Что точно не ешь?" },
+    options: [
+      { value: "meat", label: { ua: "Червоне м'ясо", ru: "Красное мясо" } },
+      { value: "fish", label: { ua: "Риба/морепродукти", ru: "Рыба/морепродукты" } },
+      { value: "gluten", label: { ua: "Глютен", ru: "Глютен" } },
+      { value: "lactose", label: { ua: "Лактоза", ru: "Лактоза" } },
+      { value: "sugar", label: { ua: "Цукор", ru: "Сахар" } },
+      { value: "none", label: { ua: "Немає обмежень", ru: "Нет ограничений" } },
+    ],
+  },
+  {
+    id: "favoritePalette",
+    type: "multi",
+    title: { ua: "Що любиш у тарілці?", ru: "Что любишь на тарелке?" },
+    options: [
+      { value: "fresh", label: { ua: "Свіжі салати", ru: "Свежие салаты" } },
+      { value: "comfort", label: { ua: "Комфорт-фуд", ru: "Комфорт-фуд" } },
+      { value: "protein", label: { ua: "Білкові страви", ru: "Белковые блюда" } },
+      { value: "veggie", label: { ua: "Рослинні боули", ru: "Растительные боулы" } },
+      { value: "sweet", label: { ua: "Корисні десерти", ru: "Полезные десерты" } },
+    ],
+  },
+  {
+    id: "mustHave",
+    type: "multi",
+    title: { ua: "Без чого не уявляєш меню?", ru: "Без чего не представляешь меню?" },
+    options: [
+      { value: "coffee", label: { ua: "Ранкова кава/сніданок", ru: "Утренний кофе/завтрак" } },
+      { value: "family", label: { ua: "Сімейні вечері", ru: "Семейные ужины" } },
+      { value: "mealprep", label: { ua: "Готуємо наперед", ru: "Готовлю заранее" } },
+      { value: "treats", label: { ua: "Десерти без провини", ru: "Десерты без чувства вины" } },
+    ],
+  },
+  {
+    id: "painPoints",
+    type: "multi",
+    required: true,
+    title: { ua: "Що болить найбільше?", ru: "Что болит сильнее всего?" },
+    options: [
+      { value: "noIdeas", label: { ua: "Щодня думаю, що приготувати", ru: "Каждый день думаю, что приготовить" } },
+      { value: "waste", label: { ua: "Купую зайве і викидаю", ru: "Покупаю лишнее и выбрасываю" } },
+      { value: "delivery", label: { ua: "Зриваюсь на доставку", ru: "Срываюсь на доставку" } },
+      { value: "kids", label: { ua: "Треба годувати різні смаки", ru: "Нужно кормить разные вкусы" } },
+      { value: "energy", label: { ua: "Немає енергії/форми", ru: "Нет энергии/формы" } },
+      { value: "other", label: { ua: "Інше", ru: "Другое" } },
+    ],
+  },
+  {
+    id: "triggerMoments",
+    type: "multi",
+    title: { ua: "Де найчастіше зриваєшся?", ru: "Где чаще всего срываешься?" },
+    options: [
+      { value: "lateWork", label: { ua: "Після роботи, коли втомлена", ru: "После работы, когда устала" } },
+      { value: "weekend", label: { ua: "У вихідні, коли хочеться свята", ru: "В выходные, когда хочется праздника" } },
+      { value: "travel", label: { ua: "У відрядженнях/дорозі", ru: "В поездках/дороге" } },
+      { value: "stress", label: { ua: "Коли стрес", ru: "Когда стресс" } },
+    ],
+  },
+  {
+    id: "familyNeeds",
+    type: "single",
+    title: { ua: "Чи є у когось у сім'ї особливі побажання?", ru: "Есть ли у семьи особые пожелания?" },
+    options: [
+      { value: "no", label: { ua: "Ні, усім підходить спільне меню", ru: "Нет, всем подходит общее меню" } },
+      { value: "kids", label: { ua: "Дітям потрібні свої страви", ru: "Детям нужны свои блюда" } },
+      { value: "partner", label: { ua: "Партнер має інші вподобання", ru: "Партнёр с другими предпочтениями" } },
+    ],
+  },
+  {
+    id: "activityLevel",
+    type: "single",
+    title: { ua: "Рівень активності", ru: "Уровень активности" },
+    options: [
+      { value: "low", label: { ua: "Невисокий", ru: "Низкий" } },
+      { value: "mid", label: { ua: "Середній (ходьба/йога)", ru: "Средний (ходьба/йога)" } },
+      { value: "high", label: { ua: "Високий (спорт 3+ рази)", ru: "Высокий (спорт 3+ раз)" } },
+    ],
+  },
+  {
+    id: "weekendStyle",
+    type: "single",
+    title: { ua: "Як виглядають твої вихідні?", ru: "Какие у тебя выходные?" },
+    options: [
+      { value: "family", label: { ua: "Сімейні вечері/друзі", ru: "Семейные ужины/друзья" } },
+      { value: "active", label: { ua: "Поїздки/активності", ru: "Поездки/активности" } },
+      { value: "slow", label: { ua: "Спокійні дні вдома", ru: "Спокойные дни дома" } },
+    ],
+  },
+  {
+    id: "support",
+    type: "multi",
+    title: { ua: "Якої підтримки хочеш?", ru: "Какой поддержки хочешь?" },
+    options: [
+      { value: "reminders", label: { ua: "Нагадування/пуші", ru: "Напоминания/пуши" } },
+      { value: "shopping", label: { ua: "Розумний список покупок", ru: "Умный список покупок" } },
+      { value: "coach", label: { ua: "Чек-ін із нутриціологом", ru: "Чек-ин с нутрициологом" } },
+      { value: "community", label: { ua: "Чат підтримки", ru: "Чат поддержки" } },
+    ],
+  },
+  {
+    id: "timeGoal",
+    type: "single",
+    showIf: (answers) => Array.isArray(answers.priorities) && answers.priorities.length === 3,
+    title: { ua: "Скільки часу хочеш звільнити на тиждень?", ru: "Сколько времени хочешь освободить в неделю?" },
+    options: [
+      { value: "1h", label: { ua: "1 година", ru: "1 час" } },
+      { value: "3h", label: { ua: "3 години", ru: "3 часа" } },
+      { value: "5h", label: { ua: "5+ годин", ru: "5+ часов" } },
+    ],
+  },
+  {
+    id: "savingsGoal",
+    type: "single",
+    showIf: (answers) => Array.isArray(answers.priorities) && answers.priorities.includes("money"),
+    title: { ua: "Яку економію хочеш бачити щотижня?", ru: "Какую экономию хочешь видеть еженедельно?" },
+    options: [
+      { value: "200", label: { ua: "До ₴200", ru: "До ₴200" } },
+      { value: "500", label: { ua: "₴200–₴500", ru: "₴200–₴500" } },
+      { value: "800", label: { ua: "₴500+", ru: "₴500+" } },
+    ],
+  },
+  {
+    id: "bodyFocus",
+    type: "single",
+    showIf: (answers) => Array.isArray(answers.priorities) && answers.priorities.includes("shape"),
+    title: { ua: "Що означає “форма” для тебе?", ru: "Что значит “быть в форме” для тебя?" },
+    options: [
+      { value: "energy", label: { ua: "Більше енергії/легкості", ru: "Больше энергии/легкости" } },
+      { value: "tone", label: { ua: "Підтягнуте тіло", ru: "Подтянутое тело" } },
+      { value: "weight", label: { ua: "Мінус зайві кілограми", ru: "Минус лишние килограммы" } },
+    ],
+  },
+  {
+    id: "telegram",
+    type: "text",
+    required: true,
+    title: { ua: "Куди надіслати готовий план?", ru: "Куда отправить готовый план?" },
+    description: { ua: "Залиш свій Telegram @username", ru: "Оставь свой Telegram @username" },
+    placeholder: { ua: "@username", ru: "@username" },
+  },
+  {
+    id: "customPain",
+    type: "textarea",
+    title: { ua: "Що ще хочеш вирішити?", ru: "Что ещё хочешь решить?" },
+    description: {
+      ua: "Поділися будь-якими нюансами — включимо їх у план.",
+      ru: "Поделись нюансами — включим их в план.",
+    },
+    placeholder: { ua: "Наприклад: хочу вечерю без духовки...", ru: "Например: хочу ужин без духовки..." },
+  },
+];
